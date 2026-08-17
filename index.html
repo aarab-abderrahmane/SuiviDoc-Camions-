@@ -1,0 +1,935 @@
+<html lang="fr" class="dark scroll-smooth"><head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuiviDoc Camions — Vos documents de camions, enfin sous contrôle</title>
+<meta name="description" content="SuiviDoc Camions est l'application de bureau qui centralise le suivi des documents et réparations de votre flotte de camions, hors ligne et sans abonnement.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+--font-sans: 'Inter', sans-serif;
+--font-display: 'Space Grotesk', sans-serif;
+--font-serif: 'Instrument Serif', serif;
+}
+body {
+font-family: var(--font-sans);
+background-color: #050505;
+color: #ffffff;
+overflow-x: hidden;
+}
+h1, h2, h3, h4, h5, h6, .font-display {
+font-family: var(--font-display);
+}
+.font-serif {
+font-family: var(--font-serif);
+}
+/* Border Gradient Utility */
+.border-gradient {
+position: relative;
+}
+.border-gradient::before {
+content: "";
+position: absolute;
+inset: 0;
+border-radius: inherit;
+padding: 1px;
+-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+background: linear-gradient(225deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.05) 100%);
+pointer-events: none;
+}
+/* Animation Keyframes */
+@keyframes animationIn {
+0% { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+@keyframes marquee-left {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+@keyframes fadeSlideIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+/* Animation Classes */
+.animate-on-scroll { animation-play-state: paused !important; opacity: 0; }
+.animate-on-scroll.animate { animation: animationIn 0.8s ease-out forwards; animation-play-state: running !important; }
+.stagger-delay-1 { animation-delay: 0.1s; }
+.stagger-delay-2 { animation-delay: 0.2s; }
+.stagger-delay-3 { animation-delay: 0.3s; }
+/* Karaoke Effect */
+.karaoke-word { transition: color 0.3s ease; }
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #444; }
+/* Utilities */
+.glass-panel {
+background: rgba(10, 10, 10, 0.6);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(255,255,255,0.08);
+}
+</style>
+<style>
+@keyframes float {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-8px); }
+}
+.animate-float-slow { animation: float 6s ease-in-out infinite; }
+.animate-float-medium { animation: float 5s ease-in-out infinite; }
+.animate-float-fast { animation: float 4s ease-in-out infinite; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-1000 { animation-delay: 1s; }
+.delay-1500 { animation-delay: 1.5s; }
+</style>
+<meta name="disabled-font-classes" content="font-roboto,font-montserrat,font-poppins,font-playfair,font-instrument-serif,font-merriweather,font-bricolage,font-jakarta,font-manrope,font-space-grotesk,font-work-sans,font-pt-serif,font-geist-mono,font-space-mono,font-quicksand,font-nunito,font-newsreader,font-google-sans-flex,font-oswald,font-dm-sans"><link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">
+.font-geist { font-family: 'Geist', sans-serif !important; }
+</style></head>
+  <body class="antialiased selection:bg-blue-500/30 selection:text-blue-200">
+
+<!-- Background (component) added by Aura -->
+<div class="aura-background-component fixed top-0 w-full h-screen -z-10 opacity-50 brightness-75" data-alpha-mask="80" style="; mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)"><div class="aura-background-component top-0 w-full -z-10 absolute h-full">
+  <div data-us-project="inzENTvhzS9plyop7Z6g" class="absolute w-full h-full left-0 top-0 -z-10"></div>
+  <script type="text/javascript">
+    !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+  </script>
+</div></div> 
+
+    <!-- Navigation -->
+    <nav class="fixed z-50 bg-[#050505]/80 w-full border-white/5 border-b top-0 backdrop-blur-md">
+      <div class="flex h-16 max-w-7xl mr-auto ml-auto pr-6 pl-6 items-center justify-between">
+        <a href="#" class="flex items-center gap-2 group">
+          <img src="app_logo.png" alt="SuiviDoc Camions" class="h-9 w-auto object-contain rounded-lg">
+          <span class="text-xl font-bold tracking-tight text-white font-display">Suivi<span class="text-blue-400">Doc Camions</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8 text-xs font-medium text-neutral-400">
+          <a href="#features" class="hover:text-white transition-colors">
+            Fonctionnalités
+          </a>
+          <a href="#integrations" class="hover:text-white transition-colors">
+            Documents
+          </a>
+          <a href="#community" class="hover:text-white transition-colors">
+            Origine
+          </a>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a href="#" data-role="guide-link" class="text-xs font-medium text-neutral-400 hover:text-white transition-colors hidden sm:block">
+            Guide complet
+          </a>
+          <button data-role="download-link" class="relative border-gradient bg-transparent hover:bg-white/10 transition-colors text-xs font-semibold text-white rounded-full px-4 py-1.5">
+            Télécharger
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="overflow-hidden pt-32 pb-20 relative">
+      <!-- Background Gradients -->
+      <div class="-translate-x-1/2 blur-[100px] pointer-events-none -z-10 bg-blue-900/20 w-[1000px] h-[400px] rounded-full absolute top-0 left-1/2"></div>
+
+      <style class="">
+        @keyframes fadeInSlide {
+          0% { opacity: 0; transform: translateY(20px); filter: blur(8px); }
+          100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+        }
+        .animate-hero-element { opacity: 0; animation-fill-mode: forwards; }
+        .animate-badge { animation: fadeInSlide 0.6s ease-out 0.2s forwards; }
+        .animate-title-1 { animation: fadeInSlide 0.8s ease-out 0.4s forwards; }
+        .animate-title-2 { animation: fadeInSlide 0.8s ease-out 0.6s forwards; }
+        .animate-description { animation: fadeInSlide 0.8s ease-out 0.8s forwards; }
+        .animate-install { animation: fadeInSlide 0.8s ease-out 1.0s forwards; }
+        .animate-terminal { animation: fadeInSlide 0.8s ease-out 1.2s forwards; }
+      </style>
+
+      <div class="sm:px-6 lg:px-8 flex flex-col z-10 text-center max-w-7xl mr-auto ml-auto pr-6 pl-6 relative items-center">
+        <!-- Badge -->
+        <div class="inline-flex animate-hero-element animate-badge mb-6 items-center">
+          <div class="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium backdrop-blur-sm border-blue-500/20 bg-blue-500/10 text-blue-300">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-blue-400"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            </span>
+            Version 1.0 — Hors ligne, sans abonnement
+          </div>
+        </div>
+
+        <!-- Title -->
+        <h1 class="sm:text-6xl lg:text-7xl leading-[1.1] animate-hero-element animate-title-1 text-5xl font-medium text-white tracking-tighter mb-6">
+  Là où le <span class="text-blue-400">papier</span> <br class="hidden sm:block"> <span class="text-[#ffffff]">
+  devient 
+  <span class="text-blue-400">
+  tableau de bord.
+  </span>
+  </span></h1>
+
+        <!-- Description -->
+        <p class="sm:text-lg leading-relaxed animate-hero-element animate-description text-base text-neutral-400 max-w-2xl mt-4 mr-auto ml-auto">
+          L'application de bureau qui centralise le suivi des documents et des réparations
+          de votre flotte de camions. Hors ligne, sans abonnement, prête en une installation.
+        </p>
+
+        <!-- Buttons -->
+        <div class="flex flex-col sm:flex-row gap-6 mt-10 gap-x-6 gap-y-6 items-center justify-center animate-hero-element animate-install">
+          <button data-role="download-link"  class="shiny-cta group overflow-hidden cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 rounded-full relative shadow-2xl">
+            <style class="">
+              @property --gradient-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+              @property --gradient-angle-offset { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+              @property --gradient-percent { syntax: "<percentage>"; initial-value: 20%; inherits: false; }
+              @property --gradient-shine { syntax: "<color>"; initial-value: #93c5fd; inherits: false; }
+
+              .shiny-cta {
+                  --gradient-angle: 0deg;
+                  --gradient-angle-offset: 0deg;
+                  --gradient-percent: 20%;
+                  --gradient-shine: #93c5fd;
+                  --gradient-border: #3b82f6;
+                  font-family: inherit;
+                  color: #ffffff;
+                  background: linear-gradient(#050505, #050505) padding-box,
+                              conic-gradient(from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+                              transparent 0%,
+                              var(--gradient-border) 5%,
+                              var(--gradient-shine) 15%,
+                              var(--gradient-border) 30%,
+                              transparent 40%,
+                              transparent 100%) border-box;
+                  border: 1px solid transparent;
+                  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.1), 0 0 20px -5px rgba(59, 130, 246, 0.3);
+                  animation: border-spin 3s linear infinite;
+              }
+
+              @keyframes border-spin {
+                  to { --gradient-angle: 360deg; }
+              }
+
+              .shiny-cta::after {
+                  content: '';
+                  position: absolute;
+                  inset: 0;
+                  background: radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.4), transparent 60%);
+                  opacity: 0.5;
+                  pointer-events: none;
+                  z-index: 0;
+                  transition: opacity 0.3s ease;
+              }
+
+              .shiny-cta:hover::after {
+                  opacity: 0.8;
+              }
+            </style>
+
+            <div class="z-10 flex gap-3 pt-1 pr-6 pb-1 pl-1 relative gap-x-3 gap-y-3 items-center">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 group-hover:text-white transition-all duration-300 shadow-inner text-blue-400 group-hover:bg-blue-200 group-hover:border-blue-400">
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="20" height="20"><path fill="#00adef" d="m0 12.402 35.687-4.86.016 34.423-35.67.203zm35.67 33.529.028 34.453L.028 75.48.026 45.7zm4.326-39.025L87.314 0v41.527l-47.318.376zm47.329 39.349-.011 41.34-47.318-6.678-.066-34.739z"/></svg>
+              </div>
+              <span class="text-sm font-semibold tracking-tight text-white transition-colors group-hover:text-blue-100">
+                Télécharger SuiviDoc Camions
+              </span>
+            </div>
+          </button>
+
+          <a href="https://github.com/aarab-abderrahmane/SuiviDoc-Camions-/releases/download/v1.0.0/guide_complet.pdf" class="group relative inline-flex items-center justify-center overflow-hidden rounded-full p-[1px] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+            <span class="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,transparent_75%,#ffffff_100%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span class="absolute inset-0 rounded-full bg-white/10 transition-opacity duration-300 group-hover:opacity-0"></span>
+            <span class="relative flex h-full w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-neutral-900 to-black px-5 py-2.5 text-sm font-medium text-neutral-400 transition-colors duration-300 group-hover:text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              Télécharger le guide complet
+            </span>
+          </a>
+        </div>
+
+        <!-- Terminal Demo -->
+        <div class="animate-hero-element animate-terminal w-full max-w-5xl mt-20 mr-auto ml-auto relative">
+          <div class="overflow-hidden sm:p-8 text-left bg-[#0A0A0A]/95 rounded-2xl ring-white/10 ring-1 pt-6 pr-6 pb-6 pl-6 relative backdrop-blur-xl shadow-[0_0_50px_-10px_rgba(59,130,246,0.2)]">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center relative z-10">
+              <!-- Left Column: Content -->
+              <div class="flex flex-col h-full justify-between">
+                <div class="">
+                  <div class="inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase mb-4 border-blue-500/20 bg-blue-500/10 text-blue-400">
+                    <span class="w-1.5 h-1.5 rounded-full animate-pulse bg-blue-400"></span>
+                    Aperçu en direct
+                  </div>
+                  <h2 class="text-3xl sm:text-4xl lg:text-5xl leading-[1.05] text-white tracking-tighter font-normal">
+                    Une application pensée pour la <span class="text-[#ffffff]">simplicité.</span>
+                  </h2>
+
+                  <!-- Feature Timeline -->
+                  <div class="mt-10 relative pl-2">
+                    <!-- Vertical Line -->
+            <!--     
+               <div class="absolute left-[11px] top-2 bottom-6 w-px bg-gradient-to-b to-transparent opacity-30 from-blue-500 via-blue-500"></div>
+--> 
+                    <div class="flex flex-col gap-8">
+                      <!-- Feature 1 -->
+                      <div class="flex gap-4 items-start relative group cursor-default">
+                        <div class="flex-shrink-0 w-6 h-6 rounded-full border flex items-center justify-center z-10 relative transition-colors border-blue-500/30 bg-blue-500/10 group-hover:border-blue-400/50 shadow-[0_0_10px_rgba(59,130,246,0.2)]">
+                          <div class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_5px_rgba(59,130,246,0.8)]"></div>
+                        </div>
+                        <div class="pt-0.5">
+                          <span class="text-sm font-medium text-white transition-colors group-hover:text-blue-300">
+                            Ajout instantané
+                          </span>
+                          <p class="text-xs text-neutral-400 mt-1 leading-relaxed max-w-xs">
+                            Ajoutez un camion et ses documents en quelques secondes — tout reste enregistré localement.
+                          </p>
+                        </div>
+                      </div>
+
+                      <!-- Feature 2 -->
+                      <div class="flex gap-4 items-start relative group cursor-default">
+                        <div class="flex-shrink-0 w-6 h-6 rounded-full border flex items-center justify-center z-10 relative transition-colors border-blue-500/30 bg-blue-500/10 group-hover:border-blue-400/50">
+                          <div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+                        </div>
+                        <div class="pt-0.5">
+                          <span class="text-sm font-medium text-white transition-colors group-hover:text-blue-300">
+                            Suivi en temps réel
+                          </span>
+                          <p class="text-xs text-neutral-400 mt-1 leading-relaxed max-w-xs">
+                            Le statut de chaque document se recalcule automatiquement : à jour, bientôt expiré, ou expiré.
+                          </p>
+                        </div>
+                      </div>
+
+                      <!-- Feature 3 -->
+                      <div class="flex gap-4 items-start relative group cursor-default">
+                        <div class="flex-shrink-0 w-6 h-6 rounded-full border flex items-center justify-center z-10 relative transition-colors border-red-500/30 bg-red-500/10 group-hover:border-red-400/50">
+                          <div class="w-1.5 h-1.5 rounded-full bg-red-400"></div>
+                        </div>
+                        <div class="pt-0.5">
+                          <span class="text-sm font-medium text-white transition-colors group-hover:text-red-300">
+                            Fonctionne hors ligne
+                          </span>
+                          <p class="text-xs text-neutral-400 mt-1 leading-relaxed max-w-xs">
+                            Aucune connexion requise. Vos données restent sur votre poste, toujours accessibles.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-8 sm:mt-0 pt-4   flex justify-center">
+                  <a href="#features" class="inline-flex items-center justify-center gap-2 hover:bg-neutral-200 transition-all active:scale-95 text-sm font-medium text-black bg-white rounded-full pt-2.5 pr-6 pb-2.5 pl-6 shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                    Découvrir l'application
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right Column: Image Grid -->
+              <div class="grid grid-cols-2 gap-3 sm:gap-4 relative h-full">
+                <!-- Card 1 -->
+                <div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-white/5 group bg-neutral-900 animate-float-slow">
+                  <img src="https://i.pinimg.com/736x/98/4a/0e/984a0eb26ddb184a63ad4f9f53f8efeb.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" alt="Camion sur autoroute">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                  <div class="absolute bottom-3 left-3 right-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-semibold font-mono border rounded pt-0.5 pr-2 pb-0.5 pl-2 backdrop-blur-md text-blue-200 bg-blue-500/20 border-blue-500/30">
+                        FLOTTE
+                      </span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/50 group-hover:text-white transition-colors"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                    <p class="text-white text-sm font-medium mt-2 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                      Véhicules suivis
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card 2 (Offset) -->
+                <div class="relative aspect-[3/3] rounded-xl overflow-hidden border border-white/5 group bg-neutral-900 mt-8 animate-float-medium delay-500">
+                  <img src="https://i.pinimg.com/736x/5c/b8/41/5cb8416592a28aa49df17fb8e86e7851.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" alt="Semi-remorque rouge">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                  <div class="absolute bottom-3 left-3 right-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-mono font-semibold border px-2 py-0.5 rounded backdrop-blur-md text-blue-200 bg-blue-500/20 border-blue-500/30">
+                        DOCUMENTS
+                      </span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/50 group-hover:text-white transition-colors"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                    <p class="text-white text-sm font-medium mt-2 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                      Import de documents
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="relative aspect-[3/3] rounded-xl overflow-hidden border border-white/5 group bg-neutral-900 mt-2 animate-float-slow delay-1000">
+                  <img src="https://i.pinimg.com/736x/72/c4/41/72c441dcbf81a33894faaee6f972e2e8.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" alt="Camions garés en rang">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                  <div class="absolute bottom-3 left-3 right-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-mono font-semibold border px-2 py-0.5 rounded backdrop-blur-md text-red-200 bg-red-500/20 border-red-500/30">
+                        DOCUMENTS
+                      </span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/50 group-hover:text-white transition-colors"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                    <p class="text-white text-sm font-medium mt-2 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                      Gestion des documents
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="relative aspect-[3/4] rounded-xl overflow-hidden border border-white/5 group bg-neutral-900 animate-float-fast delay-1500">
+                  <img src="https://i.pinimg.com/736x/34/95/7e/34957e213eff98f013c0de7f0e5640e4.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" alt="Camion vert sur autoroute">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                  <div class="absolute bottom-3 left-3 right-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-mono font-semibold text-yellow-200 bg-yellow-500/20 border border-yellow-500/30 px-2 py-0.5 rounded backdrop-blur-md">
+                        SAUVEGARDE
+                      </span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/50 group-hover:text-white transition-colors"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                    <p class="text-white text-sm font-medium mt-2 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                      Copie locale automatique
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Cards -->
+          <div class="absolute -right-12 top-20 hidden lg:block animate-hero-element" style="animation-delay: 1.4s;">
+            <div class="w-48 p-4 rounded-xl bg-[#0A0A0A]/90 border border-white/10 shadow-xl backdrop-blur text-left">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-blue-500/20 text-blue-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20"></path>
+                    <path d="m17 5-5-3-5 3"></path>
+                    <path d="m17 19-5 3-5 3"></path>
+                  </svg>
+                </div>
+                <span class="text-xs text-white font-semibold">
+                  Version 1.0
+                </span>
+              </div>
+              <p class="text-xs text-neutral-400">Windows 10 / 11</p>
+            </div>
+          </div>
+
+          <div class="absolute -left-12 bottom-32 hidden lg:block animate-hero-element" style="animation-delay: 1.6s;">
+            <div class="text-left bg-[#0A0A0A]/90 w-48 border-white/10 border rounded-xl pt-4 pr-4 pb-4 pl-4 shadow-xl backdrop-blur">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-blue-500/20 text-blue-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <span class="text-xs text-white font-semibold">
+                  Notifications bureau
+                </span>
+              </div>
+              <p class="text-xs text-neutral-400">Alertes avant expiration</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section class="bg-neutral-900/50 border-white/5 border-t pt-24 pb-24" id="integrations">
+      <div class="sm:px-6 lg:px-8 max-w-7xl mr-auto ml-auto pr-4 pl-4">
+        <div class="animate-on-scroll text-center animate">
+          <span class="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] ring-1 uppercase tracking-tight font-medium bg-blue-400/10 text-blue-300 ring-blue-300/20">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+            Fonctionnalités
+          </span>
+          <h2 class="sm:text-5xl text-4xl font-semibold text-white tracking-tight mt-6 mb-4">
+            Sauvegarde, suppression, notifications.
+          </h2>
+          <p class="text-base text-neutral-400 max-w-2xl mt-3 mr-auto ml-auto">
+            Gérez vos documents de flotte avec les outils essentiels — sauvegarde, suppression, notifications, documents et full customization.
+          </p>
+        </div>
+
+        <div class="animate-on-scroll max-w-4xl mt-16 mr-auto ml-auto relative">
+          <div class="flex items-center justify-center gap-6 sm:gap-10 opacity-70">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition-colors">
+              <i data-lucide="hard-drive" class="w-6 h-6 text-white"></i>
+            </span>
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition-colors">
+              <i data-lucide="trash-2" class="w-6 h-6 text-white"></i>
+            </span>
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition-colors">
+              <i data-lucide="bell" class="w-6 h-6 text-white"></i>
+            </span>
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition-colors">
+              <i data-lucide="file-text" class="w-6 h-6 text-white"></i>
+            </span>
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition-colors">
+              <i data-lucide="sliders-horizontal" class="w-6 h-6 text-white"></i>
+            </span>
+          </div>
+
+          <div class="h-64 mt-12 relative">
+            <svg viewBox="0 0 900 360" class="absolute top-0 right-0 bottom-0 left-0 w-[896px] h-[256px]" fill="none" stroke-width="2" data-icon-replaced="true" style="width: 896px; height: 256px; color: rgb(255, 255, 255);">
+              <!-- Animated Dots and Paths -->
+              <defs>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"></feGaussianBlur>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"></feMergeNode>
+                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <path d="M450 300 C 450 200, 300 120, 150 30" stroke="#3b82f6" stroke-width="1" stroke-linecap="round" fill="none" style="stroke-dasharray: 600; stroke-dashoffset: 600; opacity: 0.3">
+                <animate attributeName="stroke-dashoffset" values="600;0;600" dur="4s" begin="0s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+              <path d="M450 300 C 450 210, 360 130, 270 30" stroke="#3b82f6" stroke-width="1" stroke-linecap="round" fill="none" style="stroke-dasharray: 520; stroke-dashoffset: 520; opacity: 0.3">
+                <animate attributeName="stroke-dashoffset" values="520;0;520" dur="4s" begin="0.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+              <path d="M450 300 C 450 150, 420 80, 390 30" stroke="#3b82f6" stroke-width="1" stroke-linecap="round" fill="none" style="stroke-dasharray: 450; stroke-dashoffset: 450; opacity: 0.3">
+                <animate attributeName="stroke-dashoffset" values="450;0;450" dur="4s" begin="0.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+              <path d="M450 300 C 450 150, 480 80, 510 30" stroke="#3b82f6" stroke-width="1" stroke-linecap="round" fill="none" style="stroke-dasharray: 450; stroke-dashoffset: 450; opacity: 0.3">
+                <animate attributeName="stroke-dashoffset" values="450;0;450" dur="4s" begin="0.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+              <path d="M450 300 C 450 210, 540 130, 630 30" stroke="#3b82f6" stroke-width="1" stroke-linecap="round" fill="none" style="stroke-dasharray: 520; stroke-dashoffset: 520; opacity: 0.3" class="">
+                <animate attributeName="stroke-dashoffset" values="520;0;520" dur="4s" begin="0.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+              <path d="M450 300 C 450 200, 600 120, 750 30" stroke="#3b82f6" stroke-width="1" stroke-linecap="round" fill="none" style="stroke-dasharray: 600; stroke-dashoffset: 600; opacity: 0.3">
+                <animate attributeName="stroke-dashoffset" values="600;0;600" dur="4s" begin="1s" repeatCount="indefinite" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"></animate>
+              </path>
+
+              <!-- Glowing dots at ends -->
+              <circle cx="150" cy="30" r="3" fill="#3b82f6" filter="url(#glow)">
+                <animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite"></animate>
+              </circle>
+              <circle cx="750" cy="30" r="3" fill="#3b82f6" filter="url(#glow)">
+                <animate attributeName="opacity" values="0.2;1;0.2" dur="2s" begin="1s" repeatCount="indefinite"></animate>
+              </circle>
+            </svg>
+
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2">
+              <span class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-neutral-900 ring-1 z-10 relative ring-blue-300/40">
+                <div class="absolute inset-0 blur-xl rounded-full bg-blue-400/10"></div>
+                <i data-lucide="truck" class="relative z-10 w-6 h-6 text-blue-400"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="max-w-7xl mr-auto ml-auto pt-24 pr-6 pb-24 pl-6" id="features">
+      <div class="text-center mb-16 animate-on-scroll">
+        <h2 class="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-4">
+          Ce que fait SuiviDoc Camions
+        </h2>
+        <p class="text-neutral-400 max-w-xl mx-auto">
+          Tout ce qu'il faut pour ne plus jamais perdre le fil d'un document de camion.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-on-scroll">
+        <div class="group border-gradient relative rounded-2xl bg-neutral-900/40 p-1 hover:bg-neutral-900/60 transition-colors">
+          <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+            <video src="https://videos.pexels.com/video-files/9057559/9057559-hd_1920_1080_25fps.mp4" alt="Camions suivis" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" autoplay muted loop playsinline></video>
+            <div class="absolute top-3 left-3 bg-black/50 backdrop-blur text-[10px] font-bold px-2 py-1 rounded border border-white/10 uppercase tracking-widest text-white">
+              Suivi
+            </div>
+          </div>
+          <div class="px-2 pb-4">
+            <h3 class="text-xl font-semibold text-white mb-2">Alertes automatiques</h3>
+            <p class="text-sm text-neutral-400 mb-4 line-clamp-2">Chaque document a sa date d'échéance. Recevez une alerte avant qu'elle n'arrive, pas après.</p>
+            <div class="flex items-center gap-3 text-xs text-neutral-500 font-medium">
+              <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>Temps réel</span>
+              <span class="flex items-center gap-1"><i data-lucide="settings-2" class="w-3 h-3"></i>Sans configuration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="group border-gradient relative rounded-2xl bg-neutral-900/40 p-1 hover:bg-neutral-900/60 transition-colors">
+          <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+            <video src="https://media.istockphoto.com/id/2198698629/video/futuristic-holographic-interface-of-a-enormous-network-of-computer-folders-and-documents.mp4?s=mp4-640x640-is&k=20&c=1N512BYx5iRXd9lcShG_VJMjp74m9KQxg_hhwRqKHEg=" alt="Sauvegarde automatique" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" autoplay muted loop playsinline></video>
+            <div class="absolute top-3 left-3 bg-black/50 backdrop-blur text-[10px] font-bold px-2 py-1 rounded border border-white/10 uppercase tracking-widest text-white">
+              Sauvegarde
+            </div>
+          </div>
+          <div class="px-2 pb-4">
+            <h3 class="text-xl font-semibold text-white mb-2">Sauvegarde automatique</h3>
+            <p class="text-sm text-neutral-400 mb-4 line-clamp-2">Vos données de flotte sont sauvegardées en local. Aucun serveur, aucune perte possible.</p>
+            <div class="flex items-center gap-3 text-xs text-neutral-500 font-medium">
+              <span class="flex items-center gap-1"><i data-lucide="hard-drive" class="w-3 h-3"></i>Données locales</span>
+              <span class="flex items-center gap-1"><i data-lucide="cloud-off" class="w-3 h-3"></i>Aucune dépendance cloud</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="group border-gradient relative rounded-2xl bg-neutral-900/40 p-1 hover:bg-neutral-900/60 transition-colors">
+          <div class="relative h-48 rounded-xl overflow-hidden mb-4">
+            <video src="https://media.istockphoto.com/id/2269002541/video/no-wifi-signal-icon-animation-with-red-slash-on-white-background-ideal-for-lost-connection.mp4?s=mp4-640x640-is&k=20&c=VKRV2jbHQI3xQZ-G3Ey0gIuzETa9bAsGxuhWbKuxMsI=" alt="Application rapide" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" autoplay muted loop playsinline></video>
+            <div class="absolute top-3 left-3 bg-black/50 backdrop-blur text-[10px] font-bold px-2 py-1 rounded border border-white/10 uppercase tracking-widest text-white">
+              Vitesse
+            </div>
+          </div>
+          <div class="px-2 pb-4">
+            <h3 class="text-xl font-semibold text-white mb-2">Hors ligne, toujours prêt</h3>
+            <p class="text-sm text-neutral-400 mb-4 line-clamp-2">Base de données locale SQLite. Pas de serveur, pas de latence réseau, pas d'interruption.</p>
+            <div class="flex items-center gap-3 text-xs text-neutral-500 font-medium">
+              <span class="flex items-center gap-1"><i data-lucide="database" class="w-3 h-3"></i>SQLite local</span>
+              <span class="flex items-center gap-1"><i data-lucide="wifi-off" class="w-3 h-3"></i>0 latence réseau</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="community" class="py-24 border-t border-white/5 bg-neutral-900/30">
+      <div class="sm:px-6 lg:px-8 max-w-7xl mx-auto px-4">
+        <div class="mx-auto max-w-4xl text-center animate-on-scroll">
+          <span class="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium border-blue-500/30 bg-blue-500/10 text-blue-300">
+            Conçu sur le terrain
+          </span>
+          <h2 class="mt-6 text-4xl sm:text-5xl tracking-tight font-medium text-white">
+            Né d'un vrai <span class="text-[#ffffff]">besoin terrain.</span>
+          </h2>
+          <p class="mt-4 text-lg text-neutral-400 max-w-2xl mx-auto">
+            SuiviDoc Camions a été conçu avec un premier transporteur pour résoudre un vrai problème
+            de suivi documentaire — pas dans un laboratoire.
+          </p>
+          <div class="mt-8">
+            <button data-role="download-link" class="inline-flex items-center gap-2 rounded-full text-white px-6 py-3 text-sm font-semibold transition-colors bg-blue-600 hover:bg-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.4)]">
+              Télécharger SuiviDoc Camions
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </div>
+        <div class="relative mt-16 animate-on-scroll">
+          <div class="mx-auto max-w-[100vw] overflow-hidden" style="mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);">
+            <div class="flex w-max gap-4" style="animation: marquee-left 40s linear infinite; will-change: transform;">
+              <div class="flex gap-4 flex-shrink-0 pr-4" id="docChipsSet1"></div>
+              <div class="flex gap-4 flex-shrink-0 pr-4" id="docChipsSet2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quote Section -->
+    <section class="relative z-10 max-w-7xl mx-auto px-6 pb-20 quoteRevealSection animate-on-scroll" style="--reveal: 100%;">
+      <div class="relative overflow-hidden p-8 sm:p-12 ring-white/10 ring-1 bg-neutral-900 rounded-[2.5rem]">
+        <div class="flex justify-center">
+          <span class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-bold tracking-wider uppercase border-blue-500/20 bg-blue-500/10 text-blue-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="w-3 h-3">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            Notre philosophie
+          </span>
+        </div>
+
+        <div class="relative mt-10 quoteReveal">
+          <p class="sm:text-5xl lg:text-6xl leading-[1.1] text-3xl font-medium tracking-tight text-center max-w-5xl mr-auto ml-auto">
+            <span class="quote-word transition-colors duration-500" data-word-index="0" style="color: rgb(64, 64, 64);">
+              « SuiviDoc
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="1" style="color: rgb(64, 64, 64);">
+              Camions
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="2" style="color: rgb(64, 64, 64);">
+              existe
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="3" style="color: rgb(64, 64, 64);">
+              parce
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="4" style="color: rgb(64, 64, 64);">
+              qu'un
+            </span>
+            <span class="quote-word transition-colors duration-500 font-serif italic" data-word-index="5" style="color: rgb(64, 64, 64);">
+              transporteur
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="6" style="color: rgb(64, 64, 64);">
+              ne devrait jamais
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="7" style="color: rgb(64, 64, 64);">
+              immobiliser
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="8" style="color: rgb(64, 64, 64);">
+              un
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="9" style="color: rgb(64, 64, 64);">
+              camion
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="10" style="color: rgb(64, 64, 64);">
+              à
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="11" style="color: rgb(64, 64, 64);">
+              cause
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="12" style="color: rgb(64, 64, 64);">
+              d'un
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="13" style="color: rgb(64, 64, 64);">
+              document
+            </span>
+            <span class="quote-word transition-colors duration-500 font-serif italic" data-word-index="14" style="color: rgb(64, 64, 64);">
+              égaré.
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="15" style="color: rgb(64, 64, 64);">
+              Une
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="16" style="color: rgb(64, 64, 64);">
+              flotte
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="17" style="color: rgb(64, 64, 64);">
+              se
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="18" style="color: rgb(64, 64, 64);">
+              gère
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="19" style="color: rgb(64, 64, 64);">
+              avec
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="20" style="color: rgb(64, 64, 64);">
+              un
+            </span>
+            <span class="quote-word transition-colors duration-500 font-serif italic" data-word-index="21" style="color: rgb(64, 64, 64);">
+              système,
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="22" style="color: rgb(64, 64, 64);">
+              pas
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="23" style="color: rgb(64, 64, 64);">
+              avec
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="24" style="color: rgb(64, 64, 64);">
+              de
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="25" style="color: rgb(64, 64, 64);">
+              la
+            </span>
+            <span class="quote-word transition-colors duration-500" data-word-index="26" style="color: rgb(64, 64, 64);">
+              mémoire. »
+            </span>
+          </p>
+        </div>
+
+        <div class="mt-12 flex gap-4 items-center justify-center">
+          <img src="ar-software.png" alt="AR Software" class="h-16 w-auto object-contain ">
+          <div class="text-left">
+            <span class="block text-white font-semibold text-sm">
+              AR Software
+            </span>
+            <span class="block text-neutral-500 text-xs">
+              Développeur de SuiviDoc Camions
+            </span>
+          </div>
+        </div>
+
+        <!-- Background Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-blue-500/10 blur-[100px] pointer-events-none rounded-full"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="sm:px-6 lg:px-8 md:py-20 animate-on-scroll w-full max-w-7xl border-white/5 border-t mr-auto ml-auto pt-14 pr-4 pb-14 pl-4">
+      <div class="relative pt-20">
+        <div class="flex items-center justify-center">
+          <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-wide border rounded-full px-3 py-1 text-neutral-300/80 bg-white/5 border-white/10">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rocket h-3.5 w-3.5 text-blue-300">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+            </svg>
+            Commencer
+          </span>
+        </div>
+
+        <div class="text-center max-w-3xl mt-6 mr-auto ml-auto">
+          <h2 class="md:text-6xl text-4xl font-semibold text-white tracking-tight">
+            Prêt à organiser
+          </h2>
+          <h2 class="text-4xl md:text-6xl font-semibold tracking-tight text-white mt-1">
+            votre
+            <span class="bg-clip-text italic font-serif bg-gradient-to-r from-white text-transparent via-blue-300 to-blue-300">
+              flotte ?
+            </span>
+          </h2>
+          <p class="mt-4 text-base md:text-lg text-neutral-400">
+            Téléchargez SuiviDoc Camions et reprenez le contrôle de vos documents de camions, dès aujourd'hui.
+          </p>
+
+          <!-- CTA Button -->
+          <div class="relative inline-block group mt-8">
+            <button data-role="download-link"  class="z-10 overflow-hidden transition-all duration-300 ease-out hover:scale-105 active:scale-95 hover:border-blue-500/50 text-white bg-[#0A0A0A] border-white/20 border rounded-xl pt-3 pr-8 pb-3 pl-8 relative hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] shadow-[0_0_20px_rgba(59,130,246,0.15)]">
+              <span class="relative z-10 inline-flex items-center gap-2 font-semibold">
+                Télécharger SuiviDoc Camions
+                <svg class="h-5 w-5 transition-transform duration-200 ease-out group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </span>
+              <span class="pointer-events-none absolute bottom-0 left-1/2 right-1/2 h-px bg-gradient-to-r from-transparent to-transparent opacity-80 transition-[left,right] duration-500 ease-out group-hover:left-0 group-hover:right-0 via-blue-400"></span>
+            </button>
+            <span aria-hidden="true" class="pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 h-8 w-40 rounded-full opacity-60 group-hover:opacity-100 transition-opacity duration-300" style="background: radial-gradient(60% 100% at 50% 50%, rgba(59,130,246,0.6), rgba(59,130,246,0.3) 35%, transparent 70%); filter: blur(12px);"></span>
+          </div>
+
+          <!-- Contact info -->
+          <div class="mt-5">
+            <a href="" data-role="guide-link" class="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              Ou consultez d'abord le guide complet
+            </a>
+          </div>
+
+          <div class="mt-8 flex items-center justify-center gap-6 text-neutral-400">
+            <a href="mailto:abderrahmanerb.contact@gmail.com" class="group hover:text-white transition-colors flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 transition-colors text-blue-400 group-hover:text-blue-300"></i>
+              abderrahmanerb.contact@gmail.com
+            </a>
+          </div>
+
+          <!-- Separator -->
+          <div class="relative mt-16">
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -top-6">
+              <span class="block mx-auto w-80 h-10 rounded-full blur-2xl opacity-70 bg-blue-500/10"></span>
+            </div>
+            <div class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="pt-10">
+        <div class="flex gap-4 flex-wrap items-center justify-between">
+          <!-- Brand -->
+          <a href="#" class="inline-flex items-center gap-2">
+            <img src="app_logo.png" alt="SuiviDoc Camions" class="h-7 w-auto object-contain rounded-lg">
+            <span class="text-sm font-bold text-white tracking-tight">
+              SuiviDoc Camions
+            </span>
+          </a>
+
+          <!-- Socials -->
+          <div class="flex items-center gap-4 text-neutral-400">
+            <a href="mailto:abderrahmanerb.contact@gmail.com" class="hover:text-white transition-colors" aria-label="Email">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </a>
+            <a href="https://aarab-abderrahmane.vercel.app" class="hover:text-white transition-colors" aria-label="Portfolio">
+              <i data-lucide="globe" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <nav class="flex flex-wrap gap-6 text-sm text-neutral-400 mt-6 font-medium">
+          <a href="#features" class="hover:text-white transition-colors">
+            Fonctionnalités
+          </a>
+          <a href="#integrations" class="hover:text-white transition-colors">
+            Documents
+          </a>
+          <a href="#community" class="hover:text-white transition-colors">
+            Origine
+          </a>
+        </nav>
+
+        <!-- Bottom meta -->
+        <div class="mt-8 flex items-center justify-between text-xs text-neutral-500 flex-wrap gap-4">
+          <span>© 2026 SuiviDoc Camions — AR Software. Tous droits réservés.</span>
+          <span>Conçu pour les transporteurs, pas pour le cloud.</span>
+        </div>
+      </footer>
+    </section>
+
+    <script>
+(function(){
+  "use strict";
+
+  var CONFIG = {
+    DOWNLOAD_URL: "https://github.com/aarab-abderrahmane/SuiviDoc-Camions-/releases/download/v1.0.0/SuiviDoc.Camions-1.0.0-Setup.exe",
+    GUIDE_URL: "https://github.com/aarab-abderrahmane/SuiviDoc-Camions-/releases/download/v1.0.0/guide_complet.pdf"
+  };
+
+  document.querySelectorAll('[data-role="download-link"]').forEach(function(el){
+    if(el.tagName === 'A'){ el.href = CONFIG.DOWNLOAD_URL; el.setAttribute('download',''); }
+    else { el.addEventListener('click', function(){ window.location.href = CONFIG.DOWNLOAD_URL; }); }
+  });
+  document.querySelectorAll('[data-role="guide-link"]').forEach(function(el){
+    el.href = CONFIG.GUIDE_URL;
+  });
+
+  function safeCreateIcons(){
+    if (window.lucide && typeof lucide.createIcons === 'function') {
+      try { lucide.createIcons(); } catch(e) {}
+    }
+  }
+  safeCreateIcons();
+
+  var docTypes = [
+    { icon: 'file-badge', label: 'Carte Grise' },
+    { icon: 'clipboard-check', label: 'Visite Technique' },
+    { icon: 'shield-check', label: 'Assurance' },
+    { icon: 'ticket', label: 'Vignette' },
+    { icon: 'receipt', label: "Taxe à l'Essieu" },
+    { icon: 'id-card', label: "Carte d'Autorisation" },
+    { icon: 'thermometer', label: 'Attestation ATP' },
+    { icon: 'gauge', label: 'Enregistreur de Température' }
+  ];
+  function buildChips(container){
+    docTypes.forEach(function(d){
+      var chip = document.createElement('div');
+      chip.className = 'flex items-center gap-3 rounded-2xl ring-1 ring-white/10 bg-white/5 px-6 py-5 min-w-[220px]';
+      chip.innerHTML = '<span class="w-10 h-10 rounded-xl flex items-center justify-center bg-blue-500/10 text-blue-300"><i data-lucide="' + d.icon + '" class="w-5 h-5"></i></span>' +
+                        '<span class="text-sm font-semibold text-white">' + d.label + '</span>';
+      container.appendChild(chip);
+    });
+  }
+  var set1 = document.getElementById('docChipsSet1');
+  var set2 = document.getElementById('docChipsSet2');
+  if(set1 && set2){ buildChips(set1); buildChips(set2); safeCreateIcons(); }
+
+  (function () {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animate");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+    document.querySelectorAll(".animate-on-scroll").forEach(function(el){ observer.observe(el); });
+  })();
+
+  (function () {
+    var section = document.querySelector('.quoteRevealSection');
+    var target = section ? section.querySelector('.quoteReveal') : null;
+    var words = section ? section.querySelectorAll('.quote-word') : [];
+    if (!section || !target || words.length === 0) return;
+
+    words.forEach(function(word){ word.style.color = 'rgb(64 64 64)'; });
+
+    function updateWordReveal() {
+      var rect = target.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var scrollProgress = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.5)));
+      var wordsToReveal = Math.floor(scrollProgress * words.length);
+      words.forEach(function(word, index){
+        word.style.color = index < wordsToReveal ? 'rgb(255 255 255)' : 'rgb(64 64 64)';
+      });
+    }
+    window.addEventListener('scroll', updateWordReveal, { passive: true });
+    window.addEventListener('resize', updateWordReveal);
+    updateWordReveal();
+  })();
+})();
+    </script>
+  
+</body></html>
